@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="MauiShellUtils.MyShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:UtilPages="clr-namespace:MauiShellUtils.Pages"
+    Title="MyShell"
+    BackgroundColor="#F9AA33">
+
+    <ShellContent
+        Title="Color Generator"
+        ContentTemplate="{DataTemplate UtilPages:RandomColor}"
+        Icon="dotnet_bot.png" />
+    <ShellContent
+        Title="URL to QR"
+        ContentTemplate="{DataTemplate UtilPages:URLToQR}"
+        Icon="dotnet_bot.png" />
+
+
+</Shell>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiShellUtils.Pages.RandomColor"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:telerik="http://schemas.telerik.com/2022/xaml/maui"
+    Title="RandomColor">
+
+
+    <ContentPage.Resources>
+        <Style x:Key="RedTrackStyle" TargetType="telerik:SliderRangeTrack">
+            <Setter Property="TrackThickness" Value="8" />
+            <Setter Property="Fill" Value="#E57373" />
+            <Setter Property="Stroke" Value="#FFCDD2" />
+            <Setter Property="StrokeThickness" Value="1" />
+        </Style>
+        <Style x:Key="RedThumbStyle" TargetType="telerik:SliderThumb">
+            <Setter Property="Fill" Value="#F44336" />
+            <Setter Property="Stroke" Value="#E53935" />
+            <Setter Property="StrokeThickness" Value="2" />
+        </Style>
+        <Style x:Key="BlueTrackStyle" TargetType="telerik:SliderRangeTrack">
+            <Setter Property="TrackThickness" Value="8" />
+            <Setter Property="Fill" Value="#64B5F6" />
+            <Setter Property="Stroke" Value="#BBDEFB" />
+            <Setter Property="StrokeThickness" Value="1" />
+        </Style>
+        <Style x:Key="BlueThumbStyle" TargetType="telerik:SliderThumb">
+            <Setter Property="Fill" Value="#2196F3" />
+            <Setter Property="Stroke" Value="#1976D2" />
+            <Setter Property="StrokeThickness" Value="2" />
+        </Style>
+        <Style x:Key="GreenTrackStyle" TargetType="telerik:SliderRangeTrack">
+            <Setter Property="TrackThickness" Value="8" />
+            <Setter Property="Fill" Value="#81C784" />
+            <Setter Property="Stroke" Value="#C8E6C9" />
+            <Setter Property="StrokeThickness" Value="1" />
+        </Style>
+        <Style x:Key="GreenThumbStyle" TargetType="telerik:SliderThumb">
+            <Setter Property="Fill" Value="#4CAF50" />
+            <Setter Property="Stroke" Value="#388E3C" />
+            <Setter Property="StrokeThickness" Value="2" />
+        </Style>
+    </ContentPage.Resources>
+    <VerticalStackLayout>
+        <Grid
+            x:Name="GeneratedColor"
+            Background="Black"
+            HeightRequest="250" />
+        <telerik:RadSlider
+            x:Name="rSlider"
+            Maximum="1"
+            Minimum="0"
+            RangeTrackStyle="{StaticResource RedTrackStyle}"
+            ThumbStyle="{StaticResource RedThumbStyle}"
+            ValueChanging="Slider_ValueChanging"
+            Value="0" />
+        <telerik:RadSlider
+            x:Name="gSlider"
+            Maximum="1"
+            Minimum="0"
+            RangeTrackStyle="{StaticResource GreenTrackStyle}"
+            ThumbStyle="{StaticResource GreenThumbStyle}"
+            ValueChanging="Slider_ValueChanging"
+            Value="0" />
+        <telerik:RadSlider
+            x:Name="bSlider"
+            Maximum="1"
+            Minimum="0"
+            RangeTrackStyle="{StaticResource BlueTrackStyle}"
+            ThumbStyle="{StaticResource BlueThumbStyle}"
+            ValueChanging="Slider_ValueChanging"
+            Value="0" />
+        <Label
+            x:Name="HexColor"
+            FontAttributes="Bold"
+            FontSize="Title"
+            HorizontalOptions="Center"
+            Text="#000000" />
+    </VerticalStackLayout>
+
+
+</ContentPage>

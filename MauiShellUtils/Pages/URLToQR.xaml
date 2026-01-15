@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiShellUtils.Pages.URLToQR"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:telerik="http://schemas.telerik.com/2022/xaml/maui"
+    Title="URLToQR">
+
+
+    <VerticalStackLayout Margin="25" Spacing="25">
+        <telerik:RadEntry
+            x:Name="URLEntry"
+            BackgroundColor="LightBlue"
+            FontSize="14"
+            Placeholder="Enter your URL to convert to QR code:"
+            PlaceholderColor="#99000000" />
+        <Button
+            x:Name="GenerateQR"
+            Clicked="GenerateQR_Clicked"
+            CornerRadius="10"
+            Text="Generate QR code"
+            WidthRequest="250" />
+        <telerik:RadBarcode
+            x:Name="QRCode"
+            HeightRequest="250"
+            IsVisible="False">
+            <telerik:RadBarcode.Symbology>
+                <telerik:QRCode SizingMode="Stretch" />
+            </telerik:RadBarcode.Symbology>
+        </telerik:RadBarcode>
+    </VerticalStackLayout>
+
+
+</ContentPage>
