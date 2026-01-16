@@ -5,16 +5,127 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:UtilPages="clr-namespace:MauiShellUtils.Pages"
     Title="MyShell"
-    BackgroundColor="#F9AA33">
+    BackgroundColor="#F9AA33"
+    FlyoutIcon="dotnet_bot.png"
+    Shell.TabBarBackgroundColor="#1D1F24"
+    Shell.TabBarDisabledColor="#1D1F24"
+    Shell.TabBarForegroundColor="Yellow"
+    Shell.TabBarTitleColor="#9E86FF"
+    Shell.TabBarUnselectedColor="#555A62">
 
-    <ShellContent
-        Title="Color Generator"
-        ContentTemplate="{DataTemplate UtilPages:RandomColor}"
-        Icon="dotnet_bot.png" />
-    <ShellContent
-        Title="URL to QR"
-        ContentTemplate="{DataTemplate UtilPages:URLToQR}"
-        Icon="dotnet_bot.png" />
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="DarkSlateBlue" HeightRequest="150">
+            <Label
+                FontSize="24"
+                HorizontalOptions="Center"
+                Text="MAUI Utils"
+                TextColor="White"
+                VerticalOptions="Center" />
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout HeightRequest="100">
+            <Label
+                FontSize="12"
+                HorizontalOptions="Center"
+                Text="Powered By"
+                TextColor="Gray"
+                VerticalOptions="Center" />
+            <Label
+                FontSize="30"
+                HorizontalOptions="Center"
+                Text="Devs School"
+                TextColor="Navy"
+                VerticalOptions="Center" />
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid
+                ColumnDefinitions=".2*, .8*"
+                HeightRequest="75"
+                RowSpacing="0">
+                <Rectangle
+                    x:Name="background"
+                    Grid.ColumnSpan="2"
+                    Fill="Black"
+                    Opacity=".5" />
+                <Image
+                    HeightRequest="30"
+                    Source="{Binding FlyoutIcon}"
+                    VerticalOptions="Center" />
+                <Label
+                    Grid.Column="1"
+                    Margin="20,0,0,0"
+                    FontSize="20"
+                    Text="{Binding Title}"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter TargetName="background" Property="Rectangle.Fill" Value="Black" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter TargetName="background" Property="Rectangle.Fill" Value="DarkRed" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+
+    <FlyoutItem Title="Creative Tools" Icon="dotnet_bot.png">
+        <ShellContent
+            Title="URL to QR"
+            ContentTemplate="{DataTemplate UtilPages:URLToQR}"
+            Icon="dotnet_bot.png" />
+        <ShellContent
+            Title="Cool Editor"
+            ContentTemplate="{DataTemplate UtilPages:CoolEditor}"
+            Icon="dotnet_bot.png" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Productivy Tools" Icon="dotnet_bot.png">
+
+        <Tab Title="Text tools" Icon="dotnet_bot.png">
+            <ShellContent
+                Title="Color Generator"
+                ContentTemplate="{DataTemplate UtilPages:RandomColor}"
+                Icon="dotnet_bot.png" />
+
+            <ShellContent
+                Title="Word Counter"
+                ContentTemplate="{DataTemplate UtilPages:WordCounter}"
+                Icon="dotnet_bot.png" />
+        </Tab>
+
+        <Tab Title="Other Tools" Icon="dotnet_bot.png">
+            <ShellContent
+                Title="Color Generator"
+                ContentTemplate="{DataTemplate UtilPages:RandomColor}"
+                Icon="dotnet_bot.png" />
+
+            <ShellContent
+                Title="Word Counter"
+                ContentTemplate="{DataTemplate UtilPages:WordCounter}"
+                Icon="dotnet_bot.png" />
+        </Tab>
+
+    </FlyoutItem>
+
 
 
 </Shell>

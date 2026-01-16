@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiShellUtils.Pages.WordCounter"
+             Title="WordCounter">
+
+
+    <Grid BackgroundColor="DarkSlateBlue" RowDefinitions=".8*,.2*">
+        <Border Margin="10" StrokeShape="RoundRectangle 12">
+            <Editor
+                x:Name="WordsInput"
+                Background="MediumPurple"
+                Placeholder="Your words"
+                PlaceholderColor="LightGray"
+                TextChanged="WordsInput_TextChanged" />
+        </Border>
+        <Label
+            x:Name="WordCountLabel"
+            Grid.Row="1"
+            FontSize="24"
+            HorizontalOptions="Center"
+            Text="0 Words"
+            TextColor="White"
+            VerticalOptions="Center" />
+    </Grid>
+
+
+</ContentPage>
