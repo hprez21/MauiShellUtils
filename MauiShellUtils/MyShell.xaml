@@ -42,8 +42,6 @@
         </VerticalStackLayout>
     </Shell.FlyoutFooter>
 
-
-
     <Shell.ItemTemplate>
         <DataTemplate>
             <Grid
@@ -86,46 +84,114 @@
         </DataTemplate>
     </Shell.ItemTemplate>
 
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid
+                ColumnDefinitions=".2*, .8*"
+                HeightRequest="75"
+                RowSpacing="0">
+                <Rectangle
+                    x:Name="background"
+                    Grid.ColumnSpan="2"
+                    Fill="Black"
+                    Opacity=".5" />
+                <Image
+                    HeightRequest="30"
+                    Source="{Binding FlyoutIcon}"
+                    VerticalOptions="Center" />
+                <Label
+                    Grid.Column="1"
+                    Margin="20,0,0,0"
+                    FontSize="20"
+                    Text="{Binding Title}"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter TargetName="background" Property="Rectangle.Fill" Value="Black" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter TargetName="background" Property="Rectangle.Fill" Value="DarkRed" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
 
-    <FlyoutItem Title="Creative Tools" Icon="dotnet_bot.png">
+
+
+    <FlyoutItem
+        Title="Creative Tools"
+        Icon="dotnet_bot.png"
+        Route="CreativeTools">
         <ShellContent
             Title="URL to QR"
             ContentTemplate="{DataTemplate UtilPages:URLToQR}"
-            Icon="dotnet_bot.png" />
+            Icon="dotnet_bot.png"
+            Route="UrlToQr" />
         <ShellContent
             Title="Cool Editor"
             ContentTemplate="{DataTemplate UtilPages:CoolEditor}"
-            Icon="dotnet_bot.png" />
+            Icon="dotnet_bot.png"
+            Route="CoolEditor" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Productivy Tools" Icon="dotnet_bot.png">
+    <!--  //ProductivityTools/TextTools/WordCounter  -->
+    <!--  //ProductivityTools/OtherTools/WordCounter  -->
 
-        <Tab Title="Text tools" Icon="dotnet_bot.png">
+    <FlyoutItem
+        Title="Productivity Tools"
+        Icon="dotnet_bot.png"
+        Route="ProductivityTools">
+
+        <Tab
+            Title="Text tools"
+            Icon="dotnet_bot.png"
+            Route="TextTools">
             <ShellContent
                 Title="Color Generator"
                 ContentTemplate="{DataTemplate UtilPages:RandomColor}"
-                Icon="dotnet_bot.png" />
+                Icon="dotnet_bot.png"
+                Route="ColorGenerator" />
 
             <ShellContent
                 Title="Word Counter"
                 ContentTemplate="{DataTemplate UtilPages:WordCounter}"
-                Icon="dotnet_bot.png" />
+                Icon="dotnet_bot.png"
+                Route="WordCounter" />
         </Tab>
 
-        <Tab Title="Other Tools" Icon="dotnet_bot.png">
+        <!--<Tab
+            Title="Other Tools"
+            Icon="dotnet_bot.png"
+            Route="OtherTools">
             <ShellContent
                 Title="Color Generator"
                 ContentTemplate="{DataTemplate UtilPages:RandomColor}"
-                Icon="dotnet_bot.png" />
+                Icon="dotnet_bot.png"
+                Route="ColorGenerator" />
 
             <ShellContent
                 Title="Word Counter"
                 ContentTemplate="{DataTemplate UtilPages:WordCounter}"
-                Icon="dotnet_bot.png" />
-        </Tab>
+                Icon="dotnet_bot.png"
+                Route="WordCounter" />
+        </Tab>-->
 
     </FlyoutItem>
 
+    <MenuItem
+        Clicked="MenuItem_Clicked"
+        IconImageSource="dotnet_bot.png"
+        Text="Navigate" />
 
 
 </Shell>

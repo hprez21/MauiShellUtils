@@ -6,4 +6,9 @@ public partial class MyShell : Shell
 	{
 		InitializeComponent();
 	}
+
+    private async void MenuItem_Clicked(object sender, EventArgs e)
+    {
+		await Shell.Current.GoToAsync("///WordCounter");
+    }
 }
